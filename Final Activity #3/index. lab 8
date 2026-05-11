@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 8: Dropdown Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: white;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:active {
+            background-color: #004085;
+        }
+        .output {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .course-info {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lab 8: Dropdown Menu</h1>
+
+    <?php
+    $course = $_POST['course'] ?? '';
+    $courses = [
+        'webdev' => [
+            'name' => 'Web Development',
+            'description' => 'Comprehensive course covering HTML, CSS, and responsive design principles.'
+        ],
+        'javascript' => [
+            'name' => 'JavaScript Fundamentals',
+            'description' => 'Master the core concepts of JavaScript including DOM manipulation and ES6+ features.'
+        ],
+        'react' => [
+            'name' => 'React Framework',
+            'description' => 'Build modern, interactive UIs with React components, hooks, and state management.'
+        ],
+        'nodejs' => [
+            'name' => 'Node.js Backend',
+            'description' => 'Learn server-side JavaScript with Express.js, APIs, and database integration.'
+        ],
+        'database' => [
+            'name' => 'Database Design',
+            'description' => 'SQL and NoSQL database design, optimization, and data modeling techniques.'
+        ]
+    ];
+
+    $showOutput = $_SERVER['REQUEST_METHOD'] === 'POST' && !empty($course) && isset($courses[$course]);
+    ?>
+
+    <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'); ?>">
+        <div class="form-group">
+            <label for="course">Select a Course:</label>
+            <select id="course" name="course" required>
+                <option value="">-- Choose a course --</option>
+                <option value="webdev" <?php echo $course === 'webdev' ? 'selected' : ''; ?>>Web Development</option>
+                <option value="javascript" <?php echo $course === 'javascript' ? 'selected' : ''; ?>>JavaScript Fundamentals</option>
+                <option value="react" <?php echo $course === 'react' ? 'selected' : ''; ?>>React Framework</option>
+                <option value="nodejs" <?php echo $course === 'nodejs' ? 'selected' : ''; ?>>Node.js Backend</option>
+                <option value="database" <?php echo $course === 'database' ? 'selected' : ''; ?>>Database Design</option>
+            </select>
+        </div>
+
+        <button type="submit">Display Course</button>
+    </form>
+
+    <?php if ($showOutput && isset($courses[$course])): ?>
+        <div class="output">
+            <h3>Selected Course:</h3>
+            <p class="course-name"><?php echo htmlspecialchars($courses[$course]['name'], ENT_QUOTES, 'UTF-8'); ?></p>
+            <div class="course-info">
+                <p><?php echo htmlspecialchars($courses[$course]['description'], ENT_QUOTES, 'UTF-8'); ?></p>
+            </div>
+        </div>
+    <?php endif; ?>
+</body>
+</html>

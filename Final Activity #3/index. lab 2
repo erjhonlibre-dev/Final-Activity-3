@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><title>Lab 02</title></head><body style="font-family:Arial;padding:50px;">
+<h1>Lab 02: POST Method</h1>
+<form method="post">
+    <p>Name: <input type="text" name="name" style="padding:10px;font-size:16px;"></p>
+    <p><input type="submit" value="Submit POST" style="padding:10px 20px;background:#e74c3c;color:white;border:none;"></p>
+</form>
+<?php if(isset($_POST['name']) && !empty($_POST['name'])): ?>
+    <div style="background:#d4edda;padding:20px;border-radius:10px;margin:20px 0;">
+        <h2>POST: Hello, <strong><?=htmlspecialchars($_POST['name'])?></strong>!</h2>
+    </div>
+<?php endif; ?>
+</body></html>

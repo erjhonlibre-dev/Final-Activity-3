@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 14: Checkbox Input</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; margin: 10px 0; }
+        .checkbox-group label { display: flex; align-items: center; font-weight: normal; cursor: pointer; }
+        .checkbox-group input[type="checkbox"] { width: auto; margin-right: 8px; }
+        button { background: #28a745; color: white; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; }
+        .output { margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 4px; border-left: 4px solid #28a745; }
+        .hobbies-list { background: white; padding: 15px; border-radius: 4px; border-left: 3px solid #007bff; }
+    </style>
+</head>
+<?php
+$hobbies = [];
+$submitted = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $hobbies = $_POST['hobbies'] ?? [];
+    if (is_array($hobbies)) {
+        $hobbies = array_map('trim', $hobbies);
+        $hobbies = array_filter($hobbies);
+    } else {
+        $hobbies = [];
+    }
+    $submitted = true;
+}
+?>
+<body>
+    <h1>Lab 14: Checkbox Input</h1>
+    <p><strong>Objective:</strong> Handle multiple selections and display all selected hobbies.</p>
+
+    <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'); ?>">
+        <div>
+            <label><strong>Select Your Hobbies:</strong></label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="hobbies[]" value="Reading" <?php echo (in_array('Reading', $hobbies)) ? 'checked' : ''; ?>> 📚 Reading</label>
+                <label><input type="checkbox" name="hobbies[]" value="Sports" <?php echo (in_array('Sports', $hobbies)) ? 'checked' : ''; ?>> ⚽ Sports</label>
+                <label><input type="checkbox" name="hobbies[]" value="Music" <?php echo (in_array('Music', $hobbies)) ? 'checked' : ''; ?>> 🎵 Music</label>
+                <label><input type="checkbox" name="hobbies[]" value="Travel" <?php echo (in_array('Travel', $hobbies)) ? 'checked' : ''; ?>> ✈️ Travel</label>
+                <label><input type="checkbox" name="hobbies[]" value="Cooking" <?php echo (in_array('Cooking', $hobbies)) ? 'checked' : ''; ?>> 👨‍🍳 Cooking</label>
+                <label><input type="checkbox" name="hobbies[]" value="Gaming" <?php echo (in_array('Gaming', $hobbies)) ? 'checked' : ''; ?>> 🎮 Gaming</label>
+            </div>
+        </div>
+        <button type="submit">Show My Hobbies</button>
+    </form>
+
+    <?php if ($submitted): ?>
+        <div class="output">
+            <h3>✅ Your Selected Hobbies:</h3>
+            <div class="hobbies-list">
+                <?php if (count($hobbies) > 0): ?>
+                    <?php foreach ($hobbies as $hobby): ?>
+                        ✅ <?php echo htmlspecialchars($hobby, ENT_QUOTES, 'UTF-8'); ?><br>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    No hobbies selected
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+</body>
+</html>

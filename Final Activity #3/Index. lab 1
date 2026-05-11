@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><title>Lab 01</title></head><body style="font-family:Arial;padding:50px;">
+<h1>Lab 01: Basic Form Creation</h1>
+<form method="get">
+    <p>Name: <input type="text" name="name" style="padding:10px;font-size:16px;"></p>
+    <p><input type="submit" value="Submit" style="padding:10px 20px;background:#3498db;color:white;border:none;"></p>
+</form>
+<?php if(isset($_GET['name']) && !empty($_GET['name'])): ?>
+    <div style="background:#d4edda;padding:20px;border-radius:10px;margin:20px 0;">
+        <h2>Hello, <strong><?=htmlspecialchars($_GET['name'])?></strong>!</h2>
+    </div>
+<?php endif; ?>
+</body></html>
